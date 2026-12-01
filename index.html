@@ -157,6 +157,120 @@
     height: auto;
   }
 }
+
+/* BEHIND THE SCENES — FEATURED CONTROL ROOM LAYOUT */
+.behind-scenes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 210px);
+  gap: 14px;
+  max-width: 1100px;
+  margin: 35px auto;
+}
+
+.behind-scenes-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fffefa;
+  display: block;
+}
+
+.behind-scenes-grid .bts-feature {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+/* ON LOCATION — LEFT GRID AND RIGHT FEATURE */
+.on-location-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 190px);
+  gap: 12px;
+  max-width: 1100px;
+  margin: 35px auto;
+}
+
+.on-location-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fffefa;
+  display: block;
+}
+
+.on-location-grid img:nth-child(1) { grid-column: 1; grid-row: 1; }
+.on-location-grid img:nth-child(2) { grid-column: 2; grid-row: 1; }
+.on-location-grid img:nth-child(4) { grid-column: 1; grid-row: 2; }
+.on-location-grid img:nth-child(5) { grid-column: 2; grid-row: 2; }
+.on-location-grid img:nth-child(3) {
+  grid-column: 3 / span 2;
+  grid-row: 1;
+}
+.on-location-grid img:nth-child(6) { grid-column: 3; grid-row: 2; }
+.on-location-grid img:nth-child(7) { grid-column: 4; grid-row: 2; }
+
+/* TELLING REAL STORIES — EDITORIAL COLLAGE */
+.real-stories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 190px);
+  gap: 12px;
+  max-width: 1100px;
+  margin: 35px auto;
+}
+
+.real-stories-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fffefa;
+  display: block;
+}
+
+.real-stories-grid img:nth-child(1) { grid-column: 1; grid-row: 1; }
+.real-stories-grid img:nth-child(2) { grid-column: 2; grid-row: 1; }
+.real-stories-grid img:nth-child(3) {
+  grid-column: 3 / span 2;
+  grid-row: 1;
+}
+.real-stories-grid img:nth-child(4) { grid-column: 1; grid-row: 2; }
+.real-stories-grid img:nth-child(5) { grid-column: 2; grid-row: 2; }
+.real-stories-grid img:nth-child(6) {
+  grid-column: 3 / span 2;
+  grid-row: 2;
+}
+
+/* MOBILE GALLERY LAYOUT */
+@media (max-width: 760px) {
+  .behind-scenes-grid,
+  .on-location-grid,
+  .real-stories-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .behind-scenes-grid img,
+  .on-location-grid img,
+  .real-stories-grid img {
+    grid-column: auto;
+    grid-row: auto;
+    height: auto;
+  }
+
+  .behind-scenes-grid .bts-feature {
+    grid-column: 1 / span 2;
+    grid-row: auto;
+  }
+
+  .on-location-grid img:nth-child(3),
+  .real-stories-grid img:nth-child(3),
+  .real-stories-grid img:nth-child(6) {
+    grid-column: 1 / span 2;
+    grid-row: auto;
+  }
+}
 </style></head><body><header><a class="brand" href="index.html"><img src="assets/brand-logo.png" alt="Infinite Fillosophy logo"></a><nav><a href="index.html#fillosophy">The Fillosophy</a><a href="index.html#pillars">The Three Pillars</a><a href="original-format-development.html">Original Formats</a><a href="index.html#model">How We Work</a><a href="index.html#pricing">Pricing</a><a href="index.html#founder">Founder</a><a href="index.html#contact">Contact</a></nav></header>
 <main>
 <section class="hero"><div><div class="eyebrow">Strategy · Narrative · Impact</div><h1>Great storytelling isn't about filling space.<br><em>It's about filling minds, moving hearts, and leaving a lasting impact.</em></h1><p>Infinite Fillosophy is a hybrid creative agency bringing strategy, original thinking and production experience together. We help brands, production companies and advertising agencies develop stronger ideas and bring meaningful stories to life, with our team, your team, or a thoughtful blend of both.</p><a class="button" href="#pillars">Explore the agency ↗</a></div><div class="hero-photo"><img src="assets/beach-sky-homepage.jpg" alt="Expansive shoreline beneath dramatic clouds and a deep blue sky"><div class="photo-note">A wider perspective. Infinite possibility.</div></div></section>
@@ -238,18 +352,52 @@
 <div style="text-align:center;margin-top:35px"><a class="button" href="mailto:dinad530@gmail.com?subject=Initial%20Consultation%20%E2%80%94%20Infinite%20Fillosophy">Arrange an Initial Consultation ↗</a></div>
 </section>
 
-<!-- BEHIND THE STORIES GALLERY -->
-<section class="section" id="behind-the-stories">
-  <div style="max-width:1400px;margin:0 auto;text-align:center;">
-    <div class="eyebrow">BEHIND THE STORIES</div>
-    <h2>Real Stories. Real Production.</h2>
-    <p>On location, in the field, and behind the scenes, capturing real people, powerful places, and compelling stories.</p>
 
-    <div style="margin:45px auto 30px;max-width:1100px;">
-      <img src="assets/control room enhanced.png"
-           alt="Production team working in a control room"
-           style="display:block;width:100%;height:auto;object-fit:contain;">
-    </div>
+<!-- BEHIND THE SCENES -->
+<section class="gallery-section" id="behind-the-stories">
+  <div class="eyebrow">BEHIND THE SCENES</div>
+  <h2>Behind the Scenes</h2>
+  <p>A look at the people, production, and creative work that bring every story to life.</p>
+
+  <div class="behind-scenes-grid">
+    <img class="bts-feature" src="assets/control room enhanced.png" alt="Production team in the control room">
+    <img src="assets/Behind the Scenes Interview Set.png" alt="Behind the scenes interview set">
+    <img src="assets/Behind-the-Scenes Hoarder Interview.png" alt="Behind the scenes documentary interview">
+    <img src="assets/Camera Monitor Captures Smiling Critter Fixer Vet.png" alt="Critter Fixer vet on camera monitor">
+    <img src="assets/Canon DSLR Recording a Group Gathering.png" alt="Canon DSLR recording a group gathering">
+  </div>
+</section>
+
+<!-- ON LOCATION -->
+<section class="gallery-section" id="on-location">
+  <div class="eyebrow">ON LOCATION</div>
+  <h2>On Location</h2>
+  <p>From local stories to international productions, capturing life as it happens.</p>
+
+  <div class="on-location-grid">
+    <img src="assets/Behind the Lens_ Focused Filmmaker.png" alt="Filmmaker focused behind the camera">
+    <img src="assets/Camerawoman by the Sunny Marina.png" alt="Camerawoman filming at a sunny marina">
+    <img class="location-wide" src="assets/Behind the Scenes in a Cluttered Yard.png" alt="Production crew filming on location">
+    <img src="assets/Smiling Canon Videographer in Filming Room.png" alt="Videographer working with a Canon camera">
+    <img src="assets/Overhead Scene with Hairbrush and Monitor.png" alt="Behind the scenes production monitor">
+    <img src="assets/Portugal enhanced.png" alt="Production crew filming in Portugal">
+    <img src="assets/On-Location Courtyard Interview Crew.png" alt="Production crew conducting a courtyard interview">
+  </div>
+</section>
+
+<!-- TELLING REAL STORIES -->
+<section class="gallery-section" id="telling-real-stories">
+  <div class="eyebrow">TELLING REAL STORIES</div>
+  <h2>Telling Real Stories</h2>
+  <p>Real people, extraordinary experiences, and the moments that make stories matter.</p>
+
+  <div class="real-stories-grid">
+    <img src="assets/Documentary Film Crew Interview in a Parking Lot.png" alt="Documentary crew conducting an interview">
+    <img src="assets/Film Crew in a Muddy Woodland Set.png" alt="Film crew working in a muddy woodland">
+    <img class="stories-wide" src="assets/Outdoor Production Team by the Pool.png" alt="Outdoor production team on location">
+    <img src="assets/Snowy Park Walk with Photographers.png" alt="Production team walking through a snowy park">
+    <img src="assets/Frozen Wilderness Hovercraft Adventure.png" alt="Filming a frozen wilderness hovercraft adventure">
+    <img class="stories-wide" src="assets/cuenca-production enhanced.png" alt="Production team capturing a story in Cuenca">
   </div>
 </section>
 <section class="section founder" id="founder"><div class="founder-inner"><img class="founder-photo" src="assets/founder-headshot.png" alt="Dina DeMartini, Founder and Creative Director of Infinite Fillosophy"><img class="founder-brand" src="assets/brand-logo.png" alt="Infinite Fillosophy logo"><div><div class="eyebrow">Meet the Founder &amp; Fillosopher</div><h2>Dina DeMartini</h2><p>Founder, Creative Director &amp; Fillosopher of Infinite Fillosophy, Dina is an award-winning multimedia content producer, storyteller and creative strategist. Her career spans thousands of hours of unscripted content, a wide range of productions and series, international field work, original story development and the leadership of complex creative teams.</p><p>Her experience includes work for A&amp;E, HGTV, National Geographic, Discovery, TLC, NBC, Disney+, FOX Nation, PBS, Magnolia Network and more, bringing both the creative instinct and production knowledge required to move an idea from possibility to execution.</p><div class="links"><a href="https://www.imdb.com/name/nm2345448/" target="_blank" rel="noopener">IMDb FILMOGRAPHY ↗</a><a href="https://www.linkedin.com/in/dinademartini/" target="_blank" rel="noopener">LINKEDIN PROFILE ↗</a></div></div></div></section>
