@@ -177,8 +177,13 @@
   object-fit: contain;
   background: #fffefa;
   display: block;
+  box-sizing: border-box;
 }
 
+.behind-scenes-grid img:not(.bts-feature) {
+  padding: 10px;
+  border: 1px solid #e7ddcf;
+}
 .behind-scenes-grid .bts-feature {
   grid-column: 1;
   grid-row: 1 / span 2;
