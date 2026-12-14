@@ -327,11 +327,18 @@
   }
 
   .behind-scenes-grid img,
-  .on-location-grid img,
-  .real-stories-grid img {
+.on-location-grid img,
+.real-stories-grid img {
     grid-column: auto;
     grid-row: auto;
     height: auto;
+}
+
+.on-location-grid img:nth-child(1),
+.on-location-grid img:nth-child(2) {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
   }
 
   .behind-scenes-grid .bts-feature {
@@ -343,6 +350,13 @@
   grid-column: 1 / span 2;
   grid-row: auto;
 }
+.on-location-grid img.location-feature {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+}  
 }
 </style></head><body><header><a class="brand" href="index.html"><img src="assets/brand-logo.png" alt="Infinite Fillosophy logo"></a><nav><a href="index.html#fillosophy">The Fillosophy</a><a href="index.html#pillars">The Three Pillars</a><a href="original-format-development.html">Original Formats</a><a href="index.html#model">How We Work</a><a href="index.html#pricing">Pricing</a><a href="index.html#founder">Founder</a><a href="index.html#contact">Contact</a></nav></header>
 <main>
