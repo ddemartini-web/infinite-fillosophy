@@ -334,13 +334,13 @@
     height: auto;
 }
 
-.on-location-grid img:nth-child(1),
-.on-location-grid img:nth-child(2) {
+.on-location-grid img:not(.location-feature) {
+    width: 100%;
     aspect-ratio: 4 / 5;
+    height: auto;
     object-fit: cover;
+    display: block;
 }
-  }
-
   .behind-scenes-grid .bts-feature {
     grid-column: 1 / span 2;
     grid-row: auto;
