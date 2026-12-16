@@ -111,8 +111,10 @@ header {
     right: 0;
     flex-direction: column;
     gap: 0;
-    padding: 16px 24px;
-    background: #fffefa;
+    padding: 12px 24px;
+    background: #fbfaf7;
+    border-top: 1px solid #e7e1d6;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.06);
     z-index: 1000;
 }
 
@@ -579,7 +581,7 @@ const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.getElementById('main-navigation');
 
 menuToggle.addEventListener('click', () => {
-    alert('Menu button clicked');
+
     const isOpen = navigation.classList.toggle('is-open');
     menuToggle.setAttribute('aria-expanded', isOpen);
 });
