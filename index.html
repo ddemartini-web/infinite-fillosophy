@@ -77,9 +77,41 @@ header {
 }
 
 @media (max-width: 520px) {
-  nav a:nth-child(n+3) {
+ header {
+    position: relative;
+}
+
+.menu-toggle {
+    display: block;
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    font-size: 30px;
+    color: #1b304d;
+    cursor: pointer;
+}
+
+#main-navigation {
     display: none;
-  }
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 16px 24px;
+    background: #fffefa;
+    z-index: 1000;
+}
+
+#main-navigation.is-open {
+    display: flex;
+}
+
+#main-navigation a {
+    display: block;
+    padding: 12px 0;
+}
 
   .founder-inner {
     grid-template-columns: 1fr;
@@ -377,7 +409,30 @@ header {
     object-fit: cover;
 }  
 }
-</style></head><body><header><a class="brand" href="index.html"><img src="assets/brand-logo.png" alt="Infinite Fillosophy logo"></a><nav><a href="index.html#fillosophy">The Fillosophy</a><a href="index.html#pillars">The Three Pillars</a><a href="original-format-development.html">Original Formats</a><a href="index.html#model">How We Work</a><a href="index.html#pricing">Pricing</a><a href="index.html#founder">Founder</a><a href="index.html#contact">Contact</a></nav></header>
+</style></head><body>
+<header>
+  <a class="brand" href="index.html">
+    <img src="assets/brand-logo.png" alt="Infinite Fillosophy logo">
+  </a>
+
+  <button class="menu-toggle" type="button"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="main-navigation">
+    ☰
+  </button>
+
+  <nav id="main-navigation">
+    <a href="index.html#fillosophy">The Fillosophy</a>
+    <a href="index.html#pillars">The Three Pillars</a>
+    <a href="original-format-development.html">Original Formats</a>
+    <a href="index.html#model">How We Work</a>
+    <a href="index.html#pricing">Pricing</a>
+    <a href="index.html#founder">Founder</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
 <main>
 <section class="hero"><div><div class="eyebrow">Strategy · Narrative · Impact</div><h1>Great storytelling isn't about filling space.<br><em>It's about filling minds, moving hearts, and leaving a lasting impact.</em></h1><p>Infinite Fillosophy is a hybrid creative agency bringing strategy, original thinking and production experience together. We help brands, production companies and advertising agencies develop stronger ideas and bring meaningful stories to life, with our team, your team, or a thoughtful blend of both.</p><a class="button" href="#pillars">Explore the agency ↗</a></div><div class="hero-photo"><img src="assets/beach-sky-homepage.jpg" alt="Expansive shoreline beneath dramatic clouds and a deep blue sky"><div class="photo-note">A wider perspective. Infinite possibility.</div></div></section>
 <section class="section" id="fillosophy" style="background:#fffefa;text-align:center">
@@ -505,4 +560,15 @@ header {
 </section>
 <section class="section founder" id="founder"><div class="founder-inner"><img class="founder-photo" src="assets/founder-headshot.png" alt="Dina DeMartini, Founder and Creative Director of Infinite Fillosophy"><img class="founder-brand" src="assets/brand-logo.png" alt="Infinite Fillosophy logo"><div><div class="eyebrow">Meet the Founder &amp; Fillosopher</div><h2>Dina DeMartini</h2><p>Founder, Creative Director &amp; Fillosopher of Infinite Fillosophy, Dina is an award-winning multimedia content producer, storyteller and creative strategist. Her career spans thousands of hours of unscripted content, a wide range of productions and series, international field work, original story development and the leadership of complex creative teams.</p><p>Her experience includes work for A&amp;E, HGTV, National Geographic, Discovery, TLC, NBC, Disney+, FOX Nation, PBS, Magnolia Network and more, bringing both the creative instinct and production knowledge required to move an idea from possibility to execution.</p><div class="links"><a href="https://www.imdb.com/name/nm2345448/" target="_blank" rel="noopener">IMDb FILMOGRAPHY ↗</a><a href="https://www.linkedin.com/in/dinademartini/" target="_blank" rel="noopener">LINKEDIN PROFILE ↗</a></div></div></div></section>
 <section class="contact" id="contact"><div class="eyebrow">Start a Conversation</div><h2>What Story Do You Want to Tell?</h2><p>Whether you have an early idea, a production challenge, a brand story or a project that needs experienced creative leadership, let's talk about what it could become.</p><a class="button" href="mailto:ddemartini@infinitefillosophy.com?subject=Infinite%20Fillosophy%20Inquiry">Get in Touch ↗</a></section>
-</main><footer <footer class="footer"><span>© Infinite Fillosophy</span><span>Strategy. Narrative. Impact.</span><span><a href="mailto:ddemartini@infinitefillosophy.com">ddemartini@infinitefillosophy.com</a></span></footer></body></html><!-- Trigger Netlify branch deployment -->
+</main> <footer class="footer"><span>© Infinite Fillosophy</span><span>Strategy. Narrative. Impact.</span><span><a href="mailto:ddemartini@infinitefillosophy.com">ddemartini@infinitefillosophy.com</a></span></footer><script>
+
+<script>
+const menuToggle = document.querySelector('.menu-toggle');
+const navigation = document.getElementById('main-navigation');
+
+menuToggle.addEventListener('click', () => {
+    const isOpen = navigation.classList.toggle('is-open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+});
+</script>
+</body></html><!-- Trigger Netlify branch deployment -->
